@@ -1,14 +1,20 @@
-<script lang="ts" setup>
+<script setup lang="ts">
+import Navegador from '@/components/Navegador.vue';
+
 
 
 </script>
 
+
 <template>
 
-<h1>Diseño web y apps interactivas</h1>
-
-
+  <Navegador />
+  <div>
+<h1 class=" flex flex-row w-full justify-center items-center font-bold p-30 ">
+  Hola, soy Lucía</h1>
+  </div>
 </template>
+
 
 <style scoped>
 
