@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { Menu} from 'lucide-vue-next';
-import { Button } from '@/components/ui/button'
+
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -17,20 +17,20 @@ const menuItems = [
   
 
    {
-    label: 'Trabajo',
-    href: '#trabajo',
+    label: 'WORK',
+    routeName: 'trabajo',
     onClick: () => scrollToSection('#trabajo')
   },
 
   {
-    label: 'Contacto',
-    href: '#contacto',
+    label: 'CONTACT',
+    routeName: 'contacto',
     onClick: () => scrollToSection('#contacto')
   },
 
    {
-    label: 'Sobre mí',
-    href: '#sobremi',
+    label: 'ABOUT ME',
+    routeName: 'sobremi',
     onClick: () => scrollToSection('#sobremi')
   },
 ]
@@ -57,42 +57,39 @@ onUnmounted (() =>{
 </script>
 
 <template>
-<header class="flex flex-row justify-between items-center p-3 w-full text-[#484f7a] font-bold bg-[#eeefea]">
-  <h1 class="text-lg  uppercase ">Lucecicas</h1>
+  <header class="flex flex-wrap justify-between items-center p-3 w-full text-[#484f7a] font-bold bg-[#eeefea]">
+    <RouterLink :to="{ name: 'home' }" class="hover:opacity-80 transition-opacity">
+      <h1 class="text-2xl ">Lucecicas</h1>
+    </RouterLink>
     
-    <Button variant="secondary"  >
-      <RouterLink to ="/menu">
-      <Menu class="text-[#484f7a] size-6"/>
-      </RouterLink>
-    </Button>
-<nav><
- <NavigationMenu>
+    <Toggle class="sm:hidden" @click="videreMenu = !videreMenu">
+      <Menu />
+    </Toggle>
 
-            <NavigationMenuList class="flex flex-col sm:flex-row">
+    <nav v-if="videreMenu" 
+         class="w-full sm:w-auto flex flex-col sm:flex-row items-center mt-4 sm:mt-0">
+      
+      <NavigationMenu>
+        <NavigationMenuList class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+          
+          <NavigationMenuItem v-for="item in menuItems" :key="item.label">
+            <RouterLink :to="{ name: item.routeName }">
+              <NavigationMenuLink 
+                :class="[
+                  navigationMenuTriggerStyle(),
+                  'rounded-none bg-[#eeefea] text-md text-[#484f7a] transition-colors hover:text-blue-500 justify-center! px-4'
+                ]"
+              > 
+                {{ item.label }}
+              </NavigationMenuLink>
+            </RouterLink>
+          </NavigationMenuItem>
 
-
-            <NavigationMenuItem v-for="item in menuItems" :key="item.label">
-
-                <a 
-                :href="item.href"
-                @click.prevent="item.onClick ? item.onClick() : null"
-                >
-                <NavigationMenuLink :class="[navigationMenuTriggerStyle(),'rounded-none bg-[#eeefea] text-md text-[#484f7a] transition-colors hover:text-blue-500']"> 
-                    {{ item.label }}
-                </NavigationMenuLink>
-                </a>
-
-
-            </NavigationMenuItem>
-
-        
-            </NavigationMenuList>
-        </NavigationMenu>
-</nav>
-
-</header>
+        </NavigationMenuList>
+      </NavigationMenu>
+    </nav>
+  </header>
 </template>
-
 <style scoped>
 
 </style>

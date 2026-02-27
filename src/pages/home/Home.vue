@@ -10,8 +10,8 @@ import Navegador from '@/components/Navegador.vue';
 
   <Navegador />
   <div>
-<h1 class=" flex flex-row w-full justify-center items-center font-bold p-30 ">
-  Hola, soy Lucía</h1>
+<header class=" flex flex-row w-full justify-center items-center font-medium p-30 ">
+  Hola, soy Lucía y estudio Diseño y Tecnologias creativas en la Universidad Politécnica de Valencia</header>
   </div>
 </template>
 

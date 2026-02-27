@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+body {
+
+  font-family: "Inter", sans-serif ;
+}
+header {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

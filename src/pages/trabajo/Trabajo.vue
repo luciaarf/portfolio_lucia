@@ -1,5 +1,16 @@
+<script setup lang="ts">
+import Navegador from '@/components/Navegador.vue';
+
+
+
+</script>
+
 <template>
 
-<h1>Trabajo</h1>
+<Navegador />
+<h1 class="text-md uppercase">Work</h1>
 
 </template>
+
+<style scoped>
+</style>
