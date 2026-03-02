@@ -9,11 +9,8 @@ const Seccion = (nombre: string) => {
 };
 
 const items = [
-  { id: 'Interests', title: 'Interests', content: 'Graphic design, Editorial design, Music, Analog art, Crafts, Packaging, Conceptual illustration.' },
-  { id: 'Skills', title: 'Skills', content: `Adobe InDesign
-   Adobe Illustrator
-    Photoshop
-    Premiere`
+  { id: 'Interests', title: 'Interests', content: 'Graphic design, Editorial design, Music, Traditional Media, Crafts, Packaging, Conceptual illustration.' },
+  { id: 'Skills', title: 'Skills', content: 'Adobe InDesign, Adobe Illustrator, Adobe Photoshop, Adobe Premiere'
 
    },
   { id: 'Education', title: 'Education', content: 'Design and Creative Technologies', sub: '2024 - Present', extra: 'Polytechnic University of Valencia' },
@@ -28,9 +25,9 @@ const items = [
     
     <div class="flex flex-col w-full md:w-2/3 max-w-2xl text-left gap-8">
       <main>
-        <header class="text-3xl md:text-5xl font-titulo font-bold text-[#484f7a] mb-4">
+        <heade class="text-3xl md:text-5xl font-titulo font-bold text-[#484f7a] mb-4">
           Hi, I'm Lucía
-        </header>
+        </heade>
         <p class="text-base md:text-lg text-[#484f7a]  mb-4">
           I'm a Design and Creative Technologies student in Valencia, Spain. 
           I'm particularly interested in graphic and editorial design, where I can work on composition, typography, and visual concepts.
@@ -58,21 +55,21 @@ const items = [
             {{ item.title }}
           </h2>
 
-          <div v-if="seccionAbierta === item.id" class="mt-3 animate-fadeIn text-center">
-            <p class="text-sm text-white leading-snug">
+          <div v-if="seccionAbierta === item.id" class="mt-3 text-center">
+            <p class="text-sm text-white">
               {{ item.content }}
             </p>
-            <div v-if="item.sub" class="mt-2 pt-2 border-t border-white/30 text-white">
-              <p class="text-xs font-bold">{{ item.sub }}</p>
-              <p class="text-[10px] opacity-90">{{ item.extra }}</p>
+            <div v-if="item.sub" class="mt-2 pt-2  border-white/30 text-white">
+              <p class="text-xs ">{{ item.sub }}</p>
+              <p class="text-[11px] ">{{ item.extra }}</p>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="relative w-full md:w-1/3 lg:w-1/4 flex justify-center md:justify-end shrink-0">
-      <div class="relative inline-block">
+    <div class=" w-full md:w-1/3 lg:w-1/4 flex justify-center md:justify-end shrink-0">
+      <div class="relative inline-block whitespace-pre-line">
         <img 
           src="/imágenes/inicio/foton_portfolio.jpeg" 
           class="w-full max-w-[280px] md:max-w-none h-auto rounded-3xl  "
