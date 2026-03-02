@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { Menu} from 'lucide-vue-next';
+import { Instagram, Linkedin, Mail} from 'lucide-vue-next';
 
 import {
   NavigationMenu,
@@ -57,38 +58,52 @@ onUnmounted (() =>{
 </script>
 
 <template>
-  <header class="flex flex-wrap justify-between items-center p-3 w-full text-[#484f7a] font-bold bg-[#eeefea]">
+  <header class="flex flex-wrap justify-between items-center p-3 w-full text-[#484f7a] font-bold bg-[#eeefea] relative">
     <RouterLink :to="{ name: 'home' }" class="hover:opacity-80 transition-opacity">
-      <h1 class="text-2xl ">Lucecicas</h1>
+      <h1 class="text-2xl">Lucecicas</h1>
     </RouterLink>
     
     <Toggle class="sm:hidden" @click="videreMenu = !videreMenu">
       <Menu />
     </Toggle>
 
-    <nav v-if="videreMenu" 
-         class="w-full sm:w-auto flex flex-col sm:flex-row items-center mt-4 sm:mt-0">
-      
+    <nav v-if="videreMenu" class="w-full sm:w-auto flex flex-col sm:flex-row items-center mt-4 sm:mt-0">
       <NavigationMenu>
         <NavigationMenuList class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
-          
           <NavigationMenuItem v-for="item in menuItems" :key="item.label">
             <RouterLink :to="{ name: item.routeName }">
               <NavigationMenuLink 
                 :class="[
                   navigationMenuTriggerStyle(),
-                  'rounded-none bg-[#eeefea] text-md text-[#484f7a] transition-colors hover:text-blue-500 justify-center! px-4'
+                  'rounded-none bg-transparent text-md text-[#484f7a] transition-colors hover:text-blue-500 hover:bg-transparent px-4'
                 ]"
               > 
                 {{ item.label }}
               </NavigationMenuLink>
             </RouterLink>
           </NavigationMenuItem>
-
         </NavigationMenuList>
       </NavigationMenu>
     </nav>
   </header>
+
+  <footer class="fixed bottom-0 left-0 w-full py-6 bg-[#eeefea]/80 backdrop-blur-sm z-50">
+    <div class="flex flex-row justify-center items-center gap-10 text-[#484f7a]">
+      
+      <a href="https://instagram.com/lucecicas" target="" rel="" class="z-50">
+        <Instagram class="w-8 h-8 hover:text-[#f9b56e] transition-colors cursor-pointer" />
+      </a>
+
+      <a href="https://linkedin.com/in/lucía-rodríguez-fernández-114113280" target="" rel="" class="z-50">
+        <Linkedin class="w-8 h-8 hover:text-[#f9b56e] transition-colors cursor-pointer" />
+      </a>
+
+      <a href="mailto:lrodfer@upv.edu.es" class="z-50">
+        <Mail class="w-8 h-8 hover:text-[#f9b56e] transition-colors cursor-pointer" />
+      </a>
+
+    </div>
+  </footer>
 </template>
 <style scoped>
 
