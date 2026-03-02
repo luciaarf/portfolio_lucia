@@ -25,9 +25,9 @@ const items = [
     
     <div class="flex flex-col w-full md:w-2/3 max-w-2xl text-left gap-8">
       <main>
-        <heade class="text-3xl md:text-5xl font-titulo font-bold text-[#484f7a] mb-4">
+        <header class="text-3xl md:text-5xl font-bold text-[#484f7a] mb-4 ">
           Hi, I'm Lucía
-        </heade>
+        </header>
         <p class="text-base md:text-lg text-[#484f7a]  mb-4">
           I'm a Design and Creative Technologies student in Valencia, Spain. 
           I'm particularly interested in graphic and editorial design, where I can work on composition, typography, and visual concepts.
