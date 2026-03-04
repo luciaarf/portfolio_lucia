@@ -19,19 +19,19 @@ const menuItems = [
 
    {
     label: 'WORK',
-    routeName: 'trabajo',
+    href: 'trabajo',
     onClick: () => scrollToSection('#trabajo')
   },
 
   {
     label: 'CONTACT',
-    routeName: 'contacto',
+    href: 'contacto',
     onClick: () => scrollToSection('#contacto')
   },
 
    {
     label: 'ABOUT ME',
-    routeName: 'sobremi',
+    href: 'sobremi',
     onClick: () => scrollToSection('#sobremi')
   },
 ]
@@ -71,7 +71,7 @@ onUnmounted (() =>{
       <NavigationMenu>
         <NavigationMenuList class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
           <NavigationMenuItem v-for="item in menuItems" :key="item.label">
-            <RouterLink :to="{ name: item.routeName }">
+            <RouterLink :to="{ name: item.href }">
               <NavigationMenuLink 
                 :class="[
                   navigationMenuTriggerStyle(),
