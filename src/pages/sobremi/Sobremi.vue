@@ -21,13 +21,13 @@ const items = [
 <template>
   <Navegador />
 
-  <div class="flex flex-col-reverse md:flex-row items-center md:items-start justify-center min-h-screen bg-[#eeefea] px-6 py-10 md:px-20 gap-10 lg:gap-20">
+  <div class="flex flex-col-reverse md:flex-row items-center md:items-start justify-center min-h-screen bg-[#f7f7f7] px-6 py-10 md:px-20 gap-10 lg:gap-20">
     
     <div class="flex flex-col w-full md:w-2/3 max-w-2xl text-left gap-8">
       <main>
-        <header class="text-3xl md:text-5xl font-bold text-[#484f7a] mb-4 ">
+        <h1 class="text-3xl md:text-5xl font-bold text-[#484f7a] mb-4 ">
           Hi, I'm Lucía
-        </header>
+        </h1>
         <p class="text-base md:text-lg text-[#484f7a]  mb-4">
           I'm a Design and Creative Technologies student in Valencia, Spain. 
           I'm particularly interested in graphic and editorial design, where I can work on composition, typography, and visual concepts.
@@ -68,15 +68,15 @@ const items = [
       </div>
     </div>
 
-    <div class=" w-full md:w-1/3 lg:w-1/4 flex justify-center md:justify-end shrink-0">
+    <div class=" w-full md:w-1/3 lg:w-1/4 flex justify-center  shrink-0">
       <div class="relative inline-block whitespace-pre-line">
         <img 
           src="/imágenes/inicio/foton_portfolio.jpeg" 
-          class="w-full max-w-[280px] md:max-w-none h-auto rounded-3xl  "
+          class="w-full max-w-[280px] md:max-w-none h-auto rounded-xl "
         />
         <img 
           src="/imágenes/inicio/destellos_portfolio_Mesa de trabajo 1.png" 
-          class="absolute -top-10 -left-10 w-24 md:w-32 lg:w-40 h-auto object-contain rotate-12 drop-shadow-xl"
+          class="absolute -top-8 -left-10 w-24 md:w-32 md:-top-13 md:-left-15 lg:w-40 lg:-top-15 lg:-left-20 h-auto object-contain "
         />
       </div>
     </div>

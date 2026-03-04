@@ -58,7 +58,7 @@ onUnmounted (() =>{
 </script>
 
 <template>
-  <header class="flex flex-wrap justify-between items-center p-3 w-full text-[#484f7a] font-bold bg-[#eeefea] relative">
+  <header class="flex flex-wrap justify-between items-center p-2 w-full text-[#484f7a] font-bold bg-[#eeefea] relative">
     <RouterLink :to="{ name: 'home' }" class="hover:opacity-80 transition-opacity">
       <h1 class="text-2xl">Lucecicas</h1>
     </RouterLink>
@@ -75,7 +75,7 @@ onUnmounted (() =>{
               <NavigationMenuLink 
                 :class="[
                   navigationMenuTriggerStyle(),
-                  'rounded-none bg-transparent text-md text-[#484f7a] transition-colors hover:text-blue-500 hover:bg-transparent px-4'
+                  'rounded-none bg-transparent text-sm text-[#484f7a] transition-colors hover:text-blue-500 hover:bg-transparent px-4'
                 ]"
               > 
                 {{ item.label }}
@@ -87,22 +87,26 @@ onUnmounted (() =>{
     </nav>
   </header>
 
-  <footer class="fixed bottom-0 left-0 w-full py-6 bg-[#eeefea]/80 backdrop-blur-sm z-50">
-    <div class="flex flex-row justify-center items-center gap-10 text-[#484f7a]">
+  <footer class="fixed bottom-0 left-0 w-full py-3 bg-[#eeefea] z-50">
+    <div class="flex flex-row justify-start items-center gap-10 px-3 text-[#484f7a]">
       
       <a href="https://instagram.com/lucecicas" target="" rel="" class="z-50">
-        <Instagram class="w-8 h-8 hover:text-[#f9b56e] transition-colors cursor-pointer" />
+        <Instagram class="w-6 h-6 hover:text-[#f9b56e] transition-colors cursor-pointer" />
       </a>
 
       <a href="https://linkedin.com/in/lucía-rodríguez-fernández-114113280" target="" rel="" class="z-50">
-        <Linkedin class="w-8 h-8 hover:text-[#f9b56e] transition-colors cursor-pointer" />
+        <Linkedin class="w-6 h-6 hover:text-[#f9b56e] transition-colors cursor-pointer" />
       </a>
 
       <a href="mailto:lrodfer@upv.edu.es" class="z-50">
-        <Mail class="w-8 h-8 hover:text-[#f9b56e] transition-colors cursor-pointer" />
+        <Mail class="w-6 h-6 hover:text-[#f9b56e] transition-colors cursor-pointer" />
       </a>
 
     </div>
+  </footer>
+  <footer>
+
+    
   </footer>
 </template>
 <style scoped>
