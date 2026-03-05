@@ -35,28 +35,32 @@ const dias= ref<DateValue>()
 <template>
 
 <Navegador />
- <section id="contactus" class="w-full py-12 bg-gray-100 text-[#484f7a]">
+ <section id="contactus" class="w-full py-20 bg-gray-100 text-[#484f7a]">
 
-  <div class="container mx-auto max-w-5xl px-4">
+  <div class="container mx-auto max-w-6xl px-4 ">
 
-    <h1 class="text-3xl font-bold  mb-8 text-center">Contact me</h1>
+    <h1 class="text-5xl font-bold  mb-10 text-center">Contact me!</h1>
           
-    <div class="flex flex-col lg:flex-row gap-8 items-center">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
 
-            <!-- Mapa de Google Maps -->
-      <div class="hidden lg:block w-full lg:w-1/2 rounded-lg overflow-hidden shadow-lg">
-        <div class="aspect-square">
-          <iframe
-            
-          ></iframe>
-        </div>
+      <div class="relative w-full inline-block   ">
+          <img 
+            src="/public/imágenes/inicio/foto_mona.JPG" 
+            alt="" 
+            class="w-full rounded-xl h-[600px] object-cover grayscale hover:grayscale-0 duration-700" 
+          />
+      <div class="absolute -top-10 -left-4 w-27 md:w-36 md:-top-15 md:-left-8 lg:w-40 lg:-top-16 lg:-left-8 ">
+        <img 
+          src="/public/imágenes/inicio/estrella_destello_portfolio_Mesa de trabajo 1.png" 
+          class="w-full h-full  transition-all " 
+        />
+      
       </div>
-
+        </div>
             <!-- Formulario -->
-      <div class="w-full max-w-md mx-auto lg:max-w-none lg:w-1/2 ">
-        
-          <form  class="space-y-6 bg-white p-8 rounded-none shadow-lg aspect-square ]">
-           <div class="flex flex-col md:flex-row gap-4">
+      <div class="w-full py-4"> 
+        <form class="space-y-6">
+          <div class="flex flex-col md:flex-row gap-4">
             <div class="space-y-2 flex-1">  
                 <Label for="nombre">Name</Label>
                 <Input class="nombre" required />
@@ -112,6 +116,11 @@ const dias= ref<DateValue>()
 
             </div>
 
+            <div class="space-y-2">  
+               <Label for="encontrada">How did you find me?</Label>
+              <Textarea id="encontrada" required />
+
+            </div>
           <div class="space-y-2">
 
             <Label>Target date</Label>

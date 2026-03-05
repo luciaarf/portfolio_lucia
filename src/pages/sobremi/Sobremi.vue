@@ -21,7 +21,7 @@ const items = [
 <template>
   <Navegador />
 
-  <div class="flex flex-col-reverse md:flex-row items-center md:items-start justify-center min-h-screen bg-[#f7f7f7] px-6 py-10 md:px-20 gap-10 lg:gap-20">
+  <div class="flex flex-col-reverse md:flex-row items-center md:items-start justify-center min-h-screen bg-[#f7f7f7] px-6 py-25 md:px-20 gap-10 lg:gap-20">
     
     <div class="flex flex-col w-full md:w-2/3 max-w-2xl text-left gap-8">
       <main>
