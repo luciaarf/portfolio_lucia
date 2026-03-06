@@ -40,7 +40,7 @@ const items = [
           :key="item.id"
           @click="Seccion(item.id)"
           :class="[
-            'cursor-pointer border-2 border-[#f9b56e] rounded-2xl p-6 transition-all duration-300 flex flex-col justify-center min-h-[120px]',
+            'cursor-pointer border-2 border-[#f9b56e] rounded-xl p-6 transition-all transition-colors duration-300 flex flex-col justify-center min-h-[120px]',
             seccionAbierta === item.id 
               ? 'bg-[#f9b56e] scale-[1.05]  z-10' 
               : 'bg-transparent hover:bg-[#f4e4d4]'

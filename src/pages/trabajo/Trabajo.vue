@@ -2,6 +2,14 @@
 import Navegador from '@/components/Navegador.vue';
 import { Card, CardContent } from '@/components/ui/card'
 
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
+
 import { characters } from './data';
 import { computed, ref } from 'vue';
 
@@ -33,11 +41,11 @@ const paginaNumeri: number[] = [ ...Array(totalPaginae)].map((_,i) => i + 1 )
 <template>
 
 <Navegador />
- <div class="flex flex-col items-center justify-center gap-8 w-full max-w-[1400px] my-8 mx-auto ">
+ <div class="flex flex-col items-center justify-center gap-8 w-full max-w-[1400px] my-8 mx-auto pb-13">
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mx-auto">
         <Card 
-        class="cursor-pointer w-[700px] h-[400px] hover:bg-[#ee3133] hover:text-white transition-colors"
+        class="cursor-pointer w-[700px] h-[400px] "
         v-for="character in listaSimpsons"
         >
         <CardContent 
@@ -46,14 +54,18 @@ const paginaNumeri: number[] = [ ...Array(totalPaginae)].map((_,i) => i + 1 )
         >
                 <img 
                 :src="`/imagines/simpsons/${ character.imago }`" alt=""
-                class="w-48 h-42 object-cover object-top mt-2 bg-[#ffde00] rounded-t-md border border-black "
+                class="w-48 h-42 object-cover object-top mt-2 "
                 >
-                <h2 class="font-medium text-lg">{{ character.nomen }}</h2>
+                
             </CardContent>
         </Card>
     </div>
 </div>
-</template>
+
+
+    
+ </template>
+
 
 <style scoped>
 </style>
