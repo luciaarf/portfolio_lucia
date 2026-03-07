@@ -26,7 +26,7 @@ const character = ref<Character | undefined>(
                 </p>
                         
                 <div class="arca-quote"
-                    @click="router.push('/simpsons/gallery')"
+                    @click="router.push({ name: 'trabajo' })"
                     >
                     <p class="quote">
                       {{ character.quote }}  
@@ -36,7 +36,7 @@ const character = ref<Character | undefined>(
         </div>
 
 <figure class="figure-quote">
-  <img :src="`/imagines/simpsons/${ character.imago }`" alt="" />
+  <img :src="`/imágenes/simpsons/${ character.imago }`" alt="" />
 </figure>
     </div>
 </template>

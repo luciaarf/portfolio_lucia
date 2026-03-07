@@ -25,7 +25,7 @@ export const router = createRouter({
           component: ProyectosGaleria
         },
         {
-          path: ':id', 
+          path: 'detalle/:id', 
           name: 'proyecto-detalle',
           component: ProyectoDetalle
         }
