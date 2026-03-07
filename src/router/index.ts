@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from "vue-router";
 import Home from "@/pages/home/Home.vue";
-import Trabajo from "@/pages/trabajo/Trabajo.vue";
+import ProyectosGaleria from "@/pages/trabajo/ProyectosGaleria.vue";
+import ProyectoDetalle from "@/pages/trabajo/ProyectoDetalle.vue";
 import Contacto from "@/pages/contacto/Contacto.vue";
 import Sobremi from "@/pages/sobremi/Sobremi.vue";
 
@@ -16,8 +17,19 @@ export const router = createRouter({
     },
     {
       path: '/trabajo',
-      name: 'trabajo',
-      component: Trabajo
+      
+      children: [
+        {
+          path: '', 
+          name: 'trabajo',
+          component: ProyectosGaleria
+        },
+        {
+          path: ':id', 
+          name: 'proyecto-detalle',
+          component: ProyectoDetalle
+        }
+      ]
     },
     {
       path: '/contacto',
