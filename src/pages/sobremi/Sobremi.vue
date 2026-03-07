@@ -71,7 +71,7 @@ const items = [
     <div class=" w-full md:w-1/3 lg:w-1/4 flex justify-center  shrink-0">
       <div class="relative inline-block whitespace-pre-line">
         <img 
-          src="/imágenes/inicio/foton_portfolio.jpeg" 
+          src="/public/imágenes/inicio/foton_portfolio.jpeg"
           class="w-full max-w-[280px] md:max-w-none h-auto rounded-xl "
         />
         <img 

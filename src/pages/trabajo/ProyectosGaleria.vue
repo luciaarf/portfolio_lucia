@@ -1,8 +1,15 @@
  <script setup lang="ts">
  import { Card, CardContent } from '@/components/ui/card'
-import { characters } from './data';
+import { proyectos } from './data';
 import { computed, ref } from 'vue';
 import Navegador from '@/components/Navegador.vue';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
 
 //const listaSimpsons = ref<Character[]>( characters.slice(0, 6) )
 
@@ -10,12 +17,12 @@ const inPagina = 6
 
 const nuncPagina = ref(1)
 
-const totalPaginae = Math.ceil(characters.length / inPagina)
+const totalPaginae = Math.ceil(proyectos.length / inPagina)
 
 const listaSimpsons = computed(() => {
     const inicio = (nuncPagina.value -1) * inPagina
     const fin = inicio + inPagina
-    return characters.slice(inicio, fin)
+    return proyectos.slice(inicio, fin)
 })
 
 const ireAdPaginam = (pagina: number) => {
@@ -25,6 +32,7 @@ const ireAdPaginam = (pagina: number) => {
 }
 
 const paginaNumeri: number[] = [ ...Array(totalPaginae)].map((_,i) => i + 1 )
+
 
  </script>
 
@@ -42,60 +50,25 @@ const paginaNumeri: number[] = [ ...Array(totalPaginae)].map((_,i) => i + 1 )
     <div class="grid grid-cols-2 md:grid-cols-3 gap-8 mx-auto">
         <Card 
         class="cursor-pointer w-[220px] h-[240px] hover:bg-[#ee3133] hover:text-white transition-colors"
-        v-for="character in listaSimpsons"
+        v-for="proyecto in listaSimpsons"
         >
         <CardContent 
             class="flex flex-col items-center gap-1 w-full px-0"
-            @click="$router.push({ name: 'proyecto-detalle', params: { id: character.id } })"
+            @click="$router.push({ name: 'proyecto-detalle', params: { id: proyecto.id } })"
         >
                 <img 
-                :src="`/imágenes/simpsons/${ character.imago }`" alt=""
+            
+                :src="`/imágenes/trabajo/${ proyecto.imagen }`" alt=""
                 class="w-48 h-42 object-cover object-top mt-2 bg-[#ffde00] rounded-t-md border border-black "
                 >
-                <h2 class="font-medium text-lg">{{ character.nomen }}</h2>
+
+                <h2 class="font-medium text-lg">{{ proyecto.nombreProyecto }}</h2>
             </CardContent>
         </Card>
     </div>
+ </div>
 
-     <div class="flex items-center justify-center gap-2 mt-4">
-            <button
-                @click="ireAdPaginam(nuncPagina-1)"
-                :disabled="nuncPagina === 1"
-                :class="['px-4 py-2 rounded-md font-medium transition-colors bg-[#ffde00] hover:bg-[#ee3133] hover:text-white', 
-                    nuncPagina === 1
-                    ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                    : 'bg-[#ffde00] hover:bg-[#ee3133] hover:text-white'
-                ]"
-            >
-                Anterior
-            </button>
 
-            <button
-                v-for="pagina in paginaNumeri"
-                @click ="ireAdPaginam(pagina)"
-                :class=" ['w-10 h-10 rounded-md font-medium transition-colors ',
-                    nuncPagina === pagina 
-                    ? 'bg-[#ee3133] text-white'
-                    : 'bg-[#ffde00] hover:bg-[#ee3133] hover:text-white'
-                ]"
-              > 
-                {{ pagina }}
-            </button>
-
-            <button
-                :disabled="nuncPagina === totalPaginae"
-                @click="ireAdPaginam(nuncPagina +1)"
-                :class="['px-4 py-2 rounded-md font-medium transition-colors bg-[#ffde00] hover:bg-[#ee3133] hover:text-white', 
-                    nuncPagina === totalPaginae
-                    ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                    : 'bg-[#ffde00] hover:bg-[#ee3133] hover:text-white'
-                ]"
-            >
-                Siguiente
-            </button>
-        </div>   
-
-    </div>
  </template>
 
  

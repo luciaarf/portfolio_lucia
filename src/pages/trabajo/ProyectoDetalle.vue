@@ -1,42 +1,78 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { characters, type Character } from './data';
+import { proyectos, type Proyecto } from './data';
+import Navegador from '@/components/Navegador.vue';
 
 const route = useRoute()
 
 const router = useRouter()
 
-const character = ref<Character | undefined>(
-    characters.find(char => char.id === Number(route.params.id))
+const proyecto = ref<Proyecto | undefined>(
+    proyectos.find(char => char.id === Number(route.params.id))
 )
 
 </script>
 
 <template>
-    <div v-if="character" class="flex flex-col lg:flex-row lg:justify-between md:items-center w-full max-w-[1400px] md:mx-auto my-8 gap-8 px-5 md:px-20 ">
-       <div>
-            <h1 class="titulus-quote"> 
-                {{ character.nomen }}
+  <Navegador/>
+    <div v-if="proyecto" class="flex flex-col lg:flex-row lg:justify-between md:items-center w-full max-w-[1400px] md:mx-auto my-8 gap-8 px-5 md:px-20 ">
+       <div v-if="proyecto.imagenesExtra" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-12 w-full">
+
+    <img 
+
+      v-for="fotoExtra in proyecto.imagenesExtra" 
+      :key="fotoExtra"
+      :src="`/imágenes/trabajo/${fotoExtra}`" 
+      class="rounded-lg  h-64 w-full"
+      />
+
+    </div> 
+      <div>
+            <h1 class="titulo-quote"> 
+                {{ proyecto.nombreProyecto }}
             </h1>
 
-            <div class="info-quote">
-                <p class="descriptione">
-                    {{ character.descriptione }}
-                </p>
-                        
-                <div class="arca-quote"
-                    @click="router.push({ name: 'trabajo' })"
-                    >
-                    <p class="quote">
-                      {{ character.quote }}  
+          <div class="cliente-quote">
+                <p class="cliente">
+                    {{ proyecto.cliente }}
+                </p>  
+
+          <div class="team-quote">
+          <p class="team">
+                {{ proyecto.team}}
+          </p>  
+
+          <div class="team-quote">
+                    <p class="team">
+                          {{ proyecto.team}}
                     </p>
+
+            <div class="año-quote">
+                <p class="año">
+                    {{ proyecto.año }}
+                </p>
+                    
+                
+                <div class="etiquetas-quote">
+                    <p class="etiquetas">
+                      {{ proyecto.etiquetas }}  
+                    </p>
+
+                     <div class="descripcion-quote">
+                    <p class="descripcion">
+                      {{ proyecto.descripcion }}  
+                    </p>
+                    </div>
                 </div>
+            </div>
+            </div>
+            </div>
             </div>
         </div>
 
 <figure class="figure-quote">
-  <img :src="`/imágenes/simpsons/${ character.imago }`" alt="" />
+  <img :src="`/imágenes/trabajo/${ proyecto.imagen }`" alt="" />
 </figure>
     </div>
 </template>
