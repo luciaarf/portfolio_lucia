@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { Menu} from 'lucide-vue-next';
-import { Instagram, Linkedin, Mail} from 'lucide-vue-next';
+import { Instagram, Linkedin, Mail, ArrowUp} from 'lucide-vue-next';
 
 import {
   NavigationMenu,

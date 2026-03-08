@@ -2,11 +2,6 @@
 import { ref } from 'vue';
 import Navegador from '@/components/Navegador.vue';
 
-const seccionAbierta = ref('');
-
-const Seccion = (nombre: string) => {
-  seccionAbierta.value = seccionAbierta.value === nombre ? '' : nombre;
-};
 
 const items = [
   { id: 'Interests', title: 'Interests', content: 'Graphic design, Editorial design, Music, Traditional Media, Crafts, Packaging, Conceptual illustration.' },
@@ -21,70 +16,50 @@ const items = [
 <template>
   <Navegador />
 
-  <div class="flex flex-col-reverse md:flex-row items-center md:items-start justify-center min-h-screen bg-[#f7f7f7] px-6 py-25 md:px-20 gap-10 lg:gap-20">
+  <div class="flex flex-col-reverse md:flex-row items-center md:items-start justify-center min-h-screen bg-[#f7f7f7] px-6 py-10 md:px-20 gap-10 lg:gap-20">
     
-    <div class="flex flex-col w-full md:w-2/3 max-w-2xl text-left gap-6">
-      <main>
-        <h1 class="text-3xl md:text-5xl font-bold text-[#484f7a] mb-4 ">
+    <div class="flex flex-col w-full md:w-2/3 max-w-2xl text-left gap-10">
+      <header>
+        <h1 class="text-4xl md:text-5xl font-bold text-[#484f7a] mb-6">
           Hi, I'm Lucía
         </h1>
-        <p class="text-base md:text-lg text-[#484f7a]  mb-4 pt-4">
+        <p class="text-base md:text-lg text-[#484f7a] leading-relaxed">
           I'm a Design and Creative Technologies student in Valencia, Spain. 
           I'm particularly interested in graphic and editorial design, where I can work on composition, typography, and visual concepts.
         </p>
-      </main>
+      </header>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-14">
-        <div 
-          v-for="item in items" 
-          :key="item.id"
-          @click="Seccion(item.id)"
-          :class="[
-            'cursor-pointer border-2 border-[#f9b56e] rounded-xl p-6 transition-all transition-colors duration-300 flex flex-col justify-center min-h-[120px]',
-            seccionAbierta === item.id 
-              ? 'bg-[#f9b56e] scale-[1.05]  z-10' 
-              : 'bg-transparent hover:bg-[#f4e4d4]'
-          ]"
-        >
-          <h2 
-            :class="[
-              'text-xl font-bold transition-colors duration-300 text-center',
-              seccionAbierta === item.id ? 'text-white' : 'text-[#484f7a]'
-            ]"
-          >
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8 pb-14">
+        <div v-for="item in items" :key="item.id" class="flex flex-col">
+          <h2 class="text-lg font-bold text-[#f9b56e] mb-2 uppercase tracking-wider">
             {{ item.title }}
           </h2>
+          
+          <p class="text-sm md:text-base text-[#484f7a] leading-snug">
+            {{ item.content }}
+          </p>
 
-          <div v-if="seccionAbierta === item.id" class="mt-3 text-center">
-            <p class="text-sm text-white">
-              {{ item.content }}
-            </p>
-            <div v-if="item.sub" class="mt-2 pt-2  border-white/30 text-white">
-              <p class="text-xs ">{{ item.sub }}</p>
-              <p class="text-[11px] ">{{ item.extra }}</p>
-            </div>
+          <div v-if="item.sub" class="mt-2 text-[#484f7a]">
+            <p class="text-xs font-semibold">{{ item.sub }}</p>
+            <p class="text-">{{ item.extra }}</p>
           </div>
         </div>
       </div>
     </div>
 
-    <div class=" w-full md:w-1/3 lg:w-1/4 flex justify-center  shrink-0">
-      <div class="relative inline-block whitespace-pre-line">
+    <div class="w-full md:w-1/3 lg:w-1/4 flex justify-center md:justify-end shrink-0">
+      <div class="relative inline-block">
         <img 
-          src="/public/imágenes/inicio/foton_portfolio.jpeg"
-          class="w-full max-w-[280px] md:max-w-none h-auto rounded-xl "
+          src="/imágenes/inicio/foton_portfolio.jpeg"
+          alt="Lucía"
+          class="w-full max-w-[280px] md:max-w-none h-auto rounded-md shadow-sm"
         />
         <img 
           src="/imágenes/inicio/destellos_portfolio_Mesa de trabajo 1.png" 
-          class="absolute -top-8 -left-10 w-24 md:w-32 md:-top-13 md:-left-15 lg:w-40 lg:-top-15 lg:-left-20 h-auto object-contain "
+          class="absolute -top-10 -left-10 w-20 md:w-28 lg:w-32 h-auto object-contain rotate-6 pointer-events-none"
         />
       </div>
     </div>
 
   </div>
 </template>
-
-<style scoped>
-
-
-</style>

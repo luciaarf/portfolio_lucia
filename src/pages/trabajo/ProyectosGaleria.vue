@@ -32,14 +32,14 @@ const paginaNumeri: number[] = [ ...Array(totalPaginae)].map((_,i) => i + 1 )
             <Card 
                 v-for="proyecto in listaProyectos" 
                 :key="proyecto.id"
-                class="group cursor-pointer border-0 rounded-none shadow-none bg-transparent m-0 p-0"
+                class="group cursor-pointer border-0 rounded-md shadow-none bg-transparent m-0 p-0"
                 @click="$router.push({ name: 'proyecto-detalle', params: { id: proyecto.id } })"
             >
-                <CardContent class="p-0 m-0 leading-none block overflow-hidden">
-                    <div class="w-full h-72 lg:h-96 xl:h-[500px] overflow-hidden">
+                <CardContent class="p-0 m-0 leading-none block overflow-hidden rounded-md">
+                    <div class="w-full h-72 lg:h-96 xl:h-[500px] overflow-hidden rounded-md">
                         <img 
                             :src="`/imágenes/trabajo/${ proyecto.imagen }`" 
-                            class="w-full h-full object-cover duration-700 group-hover:scale-105"
+                            class="w-full h-full object-cover duration-700 group-hover:scale-105 transition-transform"
                         >
                     </div>
                 </CardContent>

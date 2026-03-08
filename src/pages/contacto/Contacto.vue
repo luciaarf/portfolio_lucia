@@ -35,11 +35,11 @@ const dias= ref<DateValue>()
 <template>
 
 <Navegador />
- <section id="contactus" class="w-full py-26 bg-gray-100 text-[#484f7a]">
+ <section id="contactus" class="w-full py-10 bg-gray-100 text-[#484f7a]">
 
   <div class="container mx-auto max-w-6xl px-4 ">
 
-    <h1 class="text-5xl font-bold  mb-10 text-center">Contact me!</h1>
+    <h1 class="text-4xl md:text-5xl font-bold  mb-10 text-center">Contact me!</h1>
           
     <div class="grid lg:grid-cols-2 gap-12 items-start">
 
@@ -47,7 +47,7 @@ const dias= ref<DateValue>()
           <img 
             src="/public/imágenes/inicio/foto_mona.JPG" 
             alt="" 
-            class="w-full rounded-xl h-[600px] object-cover grayscale hover:grayscale-0 duration-700" 
+            class="w-full rounded-md h-[600px] object-cover grayscale hover:grayscale-0 duration-700" 
           />
       <div class="absolute -top-10 -left-4 w-27 md:w-36 md:-top-15 md:-left-8 lg:w-40 lg:-top-16 lg:-left-8 ">
         <img 
