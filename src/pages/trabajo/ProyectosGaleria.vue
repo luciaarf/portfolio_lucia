@@ -1,25 +1,14 @@
  <script setup lang="ts">
- import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { proyectos } from './data';
 import { computed, ref } from 'vue';
 import Navegador from '@/components/Navegador.vue';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel'
-
-//const listaSimpsons = ref<Character[]>( characters.slice(0, 6) )
 
 const inPagina = 6
-
 const nuncPagina = ref(1)
-
 const totalPaginae = Math.ceil(proyectos.length / inPagina)
 
-const listaSimpsons = computed(() => {
+const listaProyectos = computed(() => {
     const inicio = (nuncPagina.value -1) * inPagina
     const fin = inicio + inPagina
     return proyectos.slice(inicio, fin)
@@ -32,44 +21,33 @@ const ireAdPaginam = (pagina: number) => {
 }
 
 const paginaNumeri: number[] = [ ...Array(totalPaginae)].map((_,i) => i + 1 )
-
-
- </script>
+</script>
 
 <template>
     <Navegador/>
-    <div class="flex flex-col items-center justify-center gap-8 w-full max-w-[1400px] my-8 mx-auto ">
-      
-        <div class="text-center">
-            <h1 class="font-bold text-xl lg:text-5xl mb-5">
-            The Simpson Quote App
-            </h1>
-            <p class="mb-4">Click on the quote of your favorite character</p>
-        </div>
-
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-8 mx-auto">
-        <Card 
-        class="cursor-pointer w-[220px] h-[240px] hover:bg-[#ee3133] hover:text-white transition-colors"
-        v-for="proyecto in listaSimpsons"
-        >
-        <CardContent 
-            class="flex flex-col items-center gap-1 w-full px-0"
-            @click="$router.push({ name: 'proyecto-detalle', params: { id: proyecto.id } })"
-        >
-                <img 
+    
+    <div class="w-full my-4 px-4 md:px-4 pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-4 w-full">
             
-                :src="`/imágenes/trabajo/${ proyecto.imagen }`" alt=""
-                class="w-48 h-42 object-cover object-top mt-2 bg-[#ffde00] rounded-t-md border border-black "
-                >
+            <Card 
+                v-for="proyecto in listaProyectos" 
+                :key="proyecto.id"
+                class="group cursor-pointer border-0 rounded-none shadow-none bg-transparent m-0 p-0"
+                @click="$router.push({ name: 'proyecto-detalle', params: { id: proyecto.id } })"
+            >
+                <CardContent class="p-0 m-0 leading-none block overflow-hidden">
+                    <div class="w-full h-72 lg:h-96 xl:h-[500px] overflow-hidden">
+                        <img 
+                            :src="`/imágenes/trabajo/${ proyecto.imagen }`" 
+                            class="w-full h-full object-cover duration-700 group-hover:scale-105"
+                        >
+                    </div>
+                </CardContent>
+            </Card>
 
-                <h2 class="font-medium text-lg">{{ proyecto.nombreProyecto }}</h2>
-            </CardContent>
-        </Card>
+        </div>
     </div>
- </div>
+</template>
 
-
- </template>
-
- 
- <style scoped></style>
+<style scoped>
+</style>

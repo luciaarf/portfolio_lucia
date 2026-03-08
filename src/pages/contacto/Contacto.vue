@@ -35,7 +35,7 @@ const dias= ref<DateValue>()
 <template>
 
 <Navegador />
- <section id="contactus" class="w-full py-20 bg-gray-100 text-[#484f7a]">
+ <section id="contactus" class="w-full py-26 bg-gray-100 text-[#484f7a]">
 
   <div class="container mx-auto max-w-6xl px-4 ">
 

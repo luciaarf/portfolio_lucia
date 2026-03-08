@@ -59,8 +59,8 @@ onUnmounted (() =>{
 
 <template>
   <header class="flex flex-wrap justify-between items-center p-2 w-full text-[#484f7a] font-bold bg-[#eeefea] relative">
-    <RouterLink :to="{ name: 'home' }" class="hover:opacity-80 transition-opacity">
-      <h1 class="text-2xl">Lucecicas</h1>
+    <RouterLink :to="{ name: 'home' }" class="hover:text-[#f9b56e] transition-opacity">
+      <h1 class="text-2xl px-4">Lucecicas</h1>
     </RouterLink>
     
     <Toggle class="sm:hidden" @click="videreMenu = !videreMenu">
@@ -87,8 +87,8 @@ onUnmounted (() =>{
     </nav>
   </header>
 
-  <footer class="fixed bottom-0 left-0 w-full py-3 bg-[#eeefea] z-50">
-    <div class="flex flex-row justify-start items-center gap-10 px-3 text-[#484f7a]">
+  <footer class="fixed bottom-0 left-0 w-full py-3 px-2 bg-[#eeefea] z-50 ">
+    <div class="flex flex-row justify-start items-center gap-10 px-4 pb-2 text-[#484f7a]">
       
       <a href="https://instagram.com/lucecicas" target="" rel="" class="z-50">
         <Instagram class="w-6 h-6 hover:text-[#f9b56e] transition-colors cursor-pointer" />

@@ -2,153 +2,103 @@
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { proyectos, type Proyecto } from './data';
+import { ArrowLeft } from 'lucide-vue-next';
 import Navegador from '@/components/Navegador.vue';
 
 const route = useRoute()
-
 const router = useRouter()
-
 const proyecto = ref<Proyecto | undefined>(
     proyectos.find(char => char.id === Number(route.params.id))
 )
-
 </script>
 
 <template>
   <Navegador/>
-    <div v-if="proyecto" class="flex flex-col lg:flex-row lg:justify-between md:items-center w-full max-w-[1400px] md:mx-auto my-8 gap-8 px-5 md:px-20 ">
-       <div v-if="proyecto.imagenesExtra" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-12 w-full">
+  
+  <div v-if="proyecto" class="w-full">
+    <div class="relative w-full">
+      
+      <button 
+        @click="router.push({ name: 'trabajo' })" 
+        class="absolute top-6 left-6 z-10 p-2  transition-all group"
+      >
+        <ArrowLeft class="w-6 h-6 text-[#484f7a] hover:text-[#f9b56e] group-hover:-translate-x-1 transition-transform" />
+      </button>
 
-    <img 
+      <figure class="w-full m-0 p-0">
+        <img :src="`/imágenes/trabajo/${ proyecto.imagen }`" class="w-full h-[50vh] md:h-[90vh] lg:h-[120vh] object-cover block" />
+      </figure>
+    </div>
 
-      v-for="fotoExtra in proyecto.imagenesExtra" 
-      :key="fotoExtra"
-      :src="`/imágenes/trabajo/${fotoExtra}`" 
-      class="rounded-lg  h-64 w-full"
-      />
-
-    </div> 
-      <div>
-            <h1 class="titulo-quote"> 
-                {{ proyecto.nombreProyecto }}
-            </h1>
-
-          <div class="cliente-quote">
-                <p class="cliente">
-                    {{ proyecto.cliente }}
-                </p>  
-
-          <div class="team-quote">
-          <p class="team">
-                {{ proyecto.team}}
-          </p>  
-
-          <div class="team-quote">
-                    <p class="team">
-                          {{ proyecto.team}}
-                    </p>
-
-            <div class="año-quote">
-                <p class="año">
-                    {{ proyecto.año }}
-                </p>
-                    
-                
-                <div class="etiquetas-quote">
-                    <p class="etiquetas">
-                      {{ proyecto.etiquetas }}  
-                    </p>
-
-                     <div class="descripcion-quote">
-                    <p class="descripcion">
-                      {{ proyecto.descripcion }}  
-                    </p>
-                    </div>
-                </div>
-            </div>
-            </div>
-            </div>
-            </div>
+    <div class="max-w-[1400px] mx-auto my-12 px-4 md:px-8 ">
+      
+      <div class="flex flex-col lg:flex-row gap-12 justify-between items-start">
+        
+        <div class="flex-1">
+          <h1 class="titulo-quote text-black tracking-tight">
+            {{ proyecto.nombreProyecto }}
+          </h1>
+          <div class="descripcion-quote mt-4">
+            <p class="descripcion text-black">
+              {{ proyecto.descripcion }}
+            </p>
+          </div>
         </div>
 
-<figure class="figure-quote">
-  <img :src="`/imágenes/trabajo/${ proyecto.imagen }`" alt="" />
-</figure>
-    </div>
+        <div class="w-full lg:w-70 flex flex-col gap-1 pt-6 lg:pt-0">
+          <p class="valor text-black">{{ proyecto.cliente }}</p>
+          <p v-if="proyecto.team" class="valor text-black">{{ proyecto.team }}</p>
+          <p class="valor text-black">{{ proyecto.etiquetas }}</p>
+          <p class="valor text-black">{{ proyecto.año }}</p>
+        </div>
+      </div>
+
+    <div v-if="proyecto.imagenesExtra" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-24">
+  <div 
+    v-for="(fotoExtra, index) in proyecto.imagenesExtra" 
+    :key="fotoExtra"
+    :class="[
+      'w-full flex justify-center items-center',
+      (index === proyecto.imagenesExtra.length - 1 && index % 2 === 0) 
+        ? 'md:col-span-2' 
+        : 'md:col-span-1'
+    ]"
+  >
+    <img 
+      :src="`/imágenes/trabajo/${fotoExtra}`" 
+      class="w-full h-auto object-cover " 
+      alt=""
+    />
+  </div>
+</div>
+</div>
+</div>
 </template>
 
-
 <style scoped>
-.titulus-quote {
-  font-weight: 700;
-  font-size: 1.875rem;
-  line-height: 2.25rem;
-  margin-bottom: 1.25rem;
+.titulo-quote {
+  font-weight: 500; 
+  font-size: 1.6rem; 
+  line-height: 1.1;
 }
 
 @media (min-width: 1024px) {
-  .titulus-quote {
-    font-size: 3rem;
-    line-height: 1;
+  .titulo-quote {
+    font-size: 2.5rem; 
   }
 }
 
-.arca-quote {
-  background-color: rgb(239 68 68);
-  padding: 1.25rem;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  border: 1px solid black;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  max-width: 48rem;
-}
- 
-.quote {
-  color: white;
-  text-align: center;
-  font-weight: 200;
-  font-size: 1.8rem;
-  line-height: 2.2rem;
-  margin-bottom: 1.25rem; 
-}
- 
-@media (min-width: 1024px) {
-  .quote {
-    font-size: 2.2rem;
-    line-height: 2.5rem;
-  }
-}
- 
-.descriptione {
-  font-size: 1.25rem;
-  line-height: 1.75rem;
+.descripcion {
+  font-size: 0.95rem; 
+  line-height: 1.6;
   font-weight: 300;
-  margin-bottom: 2.5rem;
-  max-width: 48rem;
-}
- 
-@media (min-width: 1024px) {
-  .descriptione {
-    font-size: 1.5rem;
-    line-height: 2rem;
-  }
-}
- 
-@media (min-width: 1024px) {
-  .info-quote {
-    max-width: 48rem;
-  }
+  max-width: 650px;
 }
 
-.figure-quote {
-  display: flex;
-  justify-content: center;
-  min-width: min-content;
+.valor {
+  font-weight: 300; 
+  font-size: 0.7rem; 
+  letter-spacing: 0.01em;
 }
 
-.figure-quote > img {
-  object-fit: contain;
-}
 </style>

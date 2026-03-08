@@ -14,9 +14,9 @@ export const proyectos: Proyecto[] = [
   
 {
     id: 0,
-    nombreProyecto: "Article The Midful Designer",
-    imagen: "mood1.jpg",
-    imagenesExtra: ["mood2.jpg", "mood3.jpg", "mood4.jpg"],
+    nombreProyecto: "Article The Mindful Designer",
+    imagen: "mockup_revista43,44,45.jpg",
+    imagenesExtra: ["mockup_revista-pag46,47.jpg", "mockup_revista-pag48.jpg","mockup-2-dospaginas46,47.jpg" , "mockup-3-pagina48.jpg", "mockup-2 -primeras páginas.jpg"],
     cliente: "Client: University Project",
     etiquetas: "Tags: Editorial Design, Typography",
     año: "Year: 2026",
@@ -25,8 +25,8 @@ export const proyectos: Proyecto[] = [
   {
     id: 1,
     nombreProyecto: "Little Women Book Design",
-    imagen: "mockup_mujercitas1.jpg",
-    imagenesExtra: ["mood2.jpg", "mood3.jpg", "mood4.jpg"],
+    imagen: "MOCKUP_PORTADAFULL.jpg",
+    imagenesExtra: ["mockup_mujercitas1.jpg", "MOCKUP_DOBLEPAGINA.jpg", "MOCKUP_PAGINATEXTO.jpg", "mockup_guardas.jpg", "doblepagina_mujercitas_lista.png", "ilustracióntexto_mujercitas_listo.png"],
     cliente: "Client:University Project",
     etiquetas: "Tags: Illustration, Editorial Design",
     año: "Year: 2025",
@@ -35,8 +35,8 @@ export const proyectos: Proyecto[] = [
   {
     id: 2,
     nombreProyecto: "Crefad 2026",
-    imagen: "mood1.jpg",
-    imagenesExtra: ["mood2.jpg", "mood3.jpg", "mood4.jpg"],
+    imagen: "MOCKUP_CARTEL_LAT.jpg",
+    imagenesExtra: ["MOCKUP_CARTELCONGRESO_LATERAL.jpg", "MOCKUP_CARTELCONGRESO.jpg", "MOCKUP_PROYECTO3_GRUPO7.jpg", "PROYECTO3_GRUPO7_CMYK_Mesa de trabajo 1.jpg","LOGOTIPO_GRUPO7_NEGRO-chico.jpg", "LOGOTIPO_GRUPO7_BLANCO-chico.jpg" ],
     cliente: "Client: First Ibero-American Congress on Digital Creation and Production",
     team: "Vanesa Fernández, Josefina Vallini",
     etiquetas: "Tags: Event Organization, Typography",
@@ -51,7 +51,7 @@ export const proyectos: Proyecto[] = [
     cliente: "Client: University Project",
     team: "Natalia Alarcón, Álex Pérez, Josefina Vallini",
     etiquetas: "Tags: Packaging, Illustration, Visual Identity, Photography",
-    año: "Year 2025",
+    año: "Year: 2025",
     descripcion: "Academic project developed in the second cross-disciplinary module carried out in the second semester of Design and Creative Technologies, combining the subjects of Fundamentals of Design, Fundamentals of Volume and Fundamentals of Digital Imaging. This real-life assignment consisted of the complete creation of a psychology-themed board game, initially proposed to provide emotional support to those affected by the DANA in Valencia, although from a more general perspective. The proposal focuses on the combination of typography, illustration, 3D elements and photography, working with hierarchies, composition and visual balance to convey the light-hearted concept of this board game."
   },
 ]
