@@ -38,7 +38,7 @@ export const proyectos: Proyecto[] = [
     imagen: "MOCKUP_CARTEL_LAT.jpg",
     imagenesExtra: ["MOCKUP_CARTELCONGRESO_LATERAL.jpg", "MOCKUP_CARTELCONGRESO.jpg", "MOCKUP_PROYECTO3_GRUPO7.jpg", "PROYECTO3_GRUPO7_CMYK_Mesa de trabajo 1.jpg","LOGOTIPO_GRUPO7_NEGRO-chico.jpg", "LOGOTIPO_GRUPO7_BLANCO-chico.jpg" ],
     cliente: "Client: First Ibero-American Congress on Digital Creation and Production",
-    team: "Vanesa Fernández, Josefina Vallini",
+    team: "Team: Vanesa Fernández, Josefina Vallini",
     etiquetas: "Tags: Event Organization, Typography",
     año: "Year: 2025",
     descripcion: "Academic project developed in the Typography course. The exercise consisted of designing a purely typographic poster and creating the logo for the First Ibero-American Congress on Digital Creation and Production (CREFAD 2026), a real university commissioned project. The proposal focuses on typography as the main communications resource, working on hierarchy, composition and visual balance to convey the technological and academic nature of the congress."
@@ -49,7 +49,7 @@ export const proyectos: Proyecto[] = [
     imagen: "mood1.jpg",
     imagenesExtra: ["mood2.jpg", "mood3.jpg", "mood4.jpg", "mood5.jpg"],
     cliente: "Client: University Project",
-    team: "Natalia Alarcón, Álex Pérez, Josefina Vallini",
+    team: "Team: Natalia Alarcón, Álex Pérez, Josefina Vallini",
     etiquetas: "Tags: Packaging, Illustration, Visual Identity, Photography",
     año: "Year: 2025",
     descripcion: "Academic project developed in the second cross-disciplinary module carried out in the second semester of Design and Creative Technologies, combining the subjects of Fundamentals of Design, Fundamentals of Volume and Fundamentals of Digital Imaging. This real-life assignment consisted of the complete creation of a psychology-themed board game, initially proposed to provide emotional support to those affected by the DANA in Valencia, although from a more general perspective. The proposal focuses on the combination of typography, illustration, 3D elements and photography, working with hierarchies, composition and visual balance to convey the light-hearted concept of this board game."

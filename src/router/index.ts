@@ -6,6 +6,7 @@ import Contacto from "@/pages/contacto/Contacto.vue";
 import Sobremi from "@/pages/sobremi/Sobremi.vue";
 
 
+
 export const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
 
@@ -41,6 +42,7 @@ export const router = createRouter({
       name: 'sobremi',
       component: Sobremi
     },
+
     
     {
       path: '/:patchMatch(.*)',

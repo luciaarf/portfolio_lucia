@@ -1,36 +1,24 @@
  <script setup lang="ts">
 import { Card, CardContent } from '@/components/ui/card'
 import { proyectos } from './data';
-import { computed, ref } from 'vue';
 import Navegador from '@/components/Navegador.vue';
+import Scroll from '@/components/Scroll.vue';
 
-const inPagina = 6
-const nuncPagina = ref(1)
-const totalPaginae = Math.ceil(proyectos.length / inPagina)
 
-const listaProyectos = computed(() => {
-    const inicio = (nuncPagina.value -1) * inPagina
-    const fin = inicio + inPagina
-    return proyectos.slice(inicio, fin)
-})
 
-const ireAdPaginam = (pagina: number) => {
- if(pagina >= 1 && pagina <= totalPaginae) {
-    nuncPagina.value = pagina
- }
-}
-
-const paginaNumeri: number[] = [ ...Array(totalPaginae)].map((_,i) => i + 1 )
 </script>
 
 <template>
+    <div class="flex flex-col min-h-screen bg-[#f7f7f7]">
     <Navegador/>
+    <Scroll />
     
-    <div class="w-full my-4 px-4 md:px-4 pb-12">
+    
+    <div class="w-full my-4 px-4 md:px-4 pb-14 bg-[#f7f7f7]">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-4 w-full">
             
             <Card 
-                v-for="proyecto in listaProyectos" 
+                v-for="proyecto in proyectos" 
                 :key="proyecto.id"
                 class="group cursor-pointer border-0 rounded-md shadow-none bg-transparent m-0 p-0"
                 @click="$router.push({ name: 'proyecto-detalle', params: { id: proyecto.id } })"
@@ -46,6 +34,7 @@ const paginaNumeri: number[] = [ ...Array(totalPaginae)].map((_,i) => i + 1 )
             </Card>
 
         </div>
+    </div>
     </div>
 </template>
 

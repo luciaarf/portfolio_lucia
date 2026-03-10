@@ -10,7 +10,6 @@ import {
   navigationMenuTriggerStyle
 } from '@/components/ui/navigation-menu'
 
-import { scrollToSection } from '@/utils/scrolltoSection';
 import { Toggle } from '@/components/ui/toggle'
 import { onMounted, onUnmounted, ref } from 'vue';
 
@@ -20,19 +19,16 @@ const menuItems = [
    {
     label: 'WORK',
     href: 'trabajo',
-    onClick: () => scrollToSection('#trabajo')
   },
 
   {
     label: 'CONTACT',
     href: 'contacto',
-    onClick: () => scrollToSection('#contacto')
   },
 
    {
     label: 'ABOUT ME',
     href: 'sobremi',
-    onClick: () => scrollToSection('#sobremi')
   },
 ]
 
@@ -58,7 +54,7 @@ onUnmounted (() =>{
 </script>
 
 <template>
-  <header class="flex flex-wrap justify-between items-center p-2 w-full text-[#484f7a] font-bold bg-[#eeefea] relative">
+  <header class="fixed top-0 left-0 z-50 flex flex-wrap justify-between items-center p-2 w-full text-[#484f7a] font-bold bg-[#eeefea]">
     <RouterLink :to="{ name: 'home' }" class="hover:text-[#f9b56e] transition-opacity">
       <h1 class="text-2xl px-4">Lucecicas</h1>
     </RouterLink>
@@ -75,7 +71,7 @@ onUnmounted (() =>{
               <NavigationMenuLink 
                 :class="[
                   navigationMenuTriggerStyle(),
-                  'rounded-none bg-transparent text-sm text-[#484f7a] transition-colors hover:text-blue-500 hover:bg-transparent px-4'
+                  ' bg-transparent text-sm text-[#484f7a] transition-colors hover:text-blue-500 hover:bg-transparent px-4'
                 ]"
               > 
                 {{ item.label }}
@@ -87,27 +83,26 @@ onUnmounted (() =>{
     </nav>
   </header>
 
-  <footer class="fixed bottom-0 left-0 w-full py-3 px-2 bg-[#eeefea] z-50 ">
-    <div class="flex flex-row justify-start items-center gap-10 px-4 pb-2 text-[#484f7a]">
-      
-      <a href="https://instagram.com/lucecicas" target="" rel="" class="z-50">
-        <Instagram class="w-6 h-6 hover:text-[#f9b56e] transition-colors cursor-pointer" />
-      </a>
+<div class="h-16 w-full"></div>
 
-      <a href="https://linkedin.com/in/lucía-rodríguez-fernández-114113280" target="" rel="" class="z-50">
-        <Linkedin class="w-6 h-6 hover:text-[#f9b56e] transition-colors cursor-pointer" />
-      </a>
-
-      <a href="mailto:lrodfer@upv.edu.es" class="z-50">
-        <Mail class="w-6 h-6 hover:text-[#f9b56e] transition-colors cursor-pointer" />
-      </a>
-
-    </div>
-  </footer>
-  <footer>
-
+  <footer class="fixed bottom-0 left-0 w-full py-3 px-2 bg-[#eeefea] z-50">
+  <div class="flex flex-row justify-between items-center px-4 text-[#484f7a]">
     
-  </footer>
+    <div class="flex gap-10">
+      <a href="https://instagram.com/lucecicas" target="_blank">
+        <Instagram class="w-6 h-6 hover:text-[#f9b56e] transition-colors" />
+      </a>
+      <a href="https://linkedin.com/..." target="_blank">
+        <Linkedin class="w-6 h-6 hover:text-[#f9b56e] transition-colors" />
+      </a>
+      <a href="mailto:lrodfer@upv.edu.es">
+        <Mail class="w-6 h-6 hover:text-[#f9b56e] transition-colors" />
+      </a>
+    </div>
+
+  </div>
+</footer>
+
 </template>
 <style scoped>
 

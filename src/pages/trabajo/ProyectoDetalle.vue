@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { proyectos, type Proyecto } from './data';
 import { ArrowLeft } from 'lucide-vue-next';
 import Navegador from '@/components/Navegador.vue';
+import Scroll from '@/components/Scroll.vue';
 
 const route = useRoute()
 const router = useRouter()
@@ -13,7 +14,9 @@ const proyecto = ref<Proyecto | undefined>(
 </script>
 
 <template>
+  <div class="flex flex-col min-h-screen bg-[#f7f7f7]">
   <Navegador/>
+  <Scroll />
   
   <div v-if="proyecto" class="w-full">
     <div class="relative w-full">
@@ -25,14 +28,15 @@ const proyecto = ref<Proyecto | undefined>(
         <ArrowLeft class="w-6 h-6 text-[#484f7a] hover:text-[#f9b56e] group-hover:-translate-x-1 transition-transform" />
       </button>
 
-      <figure class="w-full m-0 p-0">
-        <img :src="`/imágenes/trabajo/${ proyecto.imagen }`" class="w-full h-[50vh] md:h-[90vh] lg:h-[120vh] object-cover block" />
+      <figure class="w-full m-0 p-0 ">
+        <img :src="`/imágenes/trabajo/${ proyecto.imagen }`" 
+        class="w-full h-[50vh] md:h-[90vh] lg:h-[120vh] object-cover block" />
       </figure>
     </div>
 
     <div class="max-w-[1400px] mx-auto my-12 px-4 md:px-8 ">
       
-      <div class="flex flex-col lg:flex-row gap-12 justify-between items-start">
+      <div class="proyecto-info">
         
         <div class="flex-1">
           <h1 class="titulo-quote text-black tracking-tight">
@@ -45,7 +49,7 @@ const proyecto = ref<Proyecto | undefined>(
           </div>
         </div>
 
-        <div class="w-full lg:w-70 flex flex-col gap-1 pt-6 lg:pt-0">
+        <div class="proyecto-etiquetas">
           <p class="valor text-black">{{ proyecto.cliente }}</p>
           <p v-if="proyecto.team" class="valor text-black">{{ proyecto.team }}</p>
           <p class="valor text-black">{{ proyecto.etiquetas }}</p>
@@ -73,9 +77,35 @@ const proyecto = ref<Proyecto | undefined>(
 </div>
 </div>
 </div>
+</div>
 </template>
 
 <style scoped>
+.proyecto-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.proyecto-etiquetas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .proyecto-info {
+    flex-direction: row;
+    gap: 3rem;
+  }
+  .proyecto-etiquetas {
+    width: 280px; 
+    padding-top: 0;
+  }
+}
 .titulo-quote {
   font-weight: 500; 
   font-size: 1.6rem; 

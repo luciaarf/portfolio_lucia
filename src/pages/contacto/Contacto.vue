@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Navegador from '@/components/Navegador.vue';
+import Scroll from '@/components/Scroll.vue';
 import { ref } from 'vue';
 
 import { Button } from '@/components/ui/button'
@@ -10,9 +11,7 @@ import { Textarea } from '@/components/ui/textarea'
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
@@ -33,30 +32,39 @@ const dias= ref<DateValue>()
 </script>
 
 <template>
-
+<div class="flex flex-col min-h-screen bg-[#f7f7f7]">
 <Navegador />
+<Scroll />
  <section id="contactus" class="w-full py-10 bg-gray-100 text-[#484f7a]">
 
-  <div class="container mx-auto max-w-6xl px-4 ">
+  <div class="container mx-auto max-w-6xl px-4 pb-8">
 
     <h1 class="text-4xl md:text-5xl font-bold  mb-10 text-center">Contact me!</h1>
           
     <div class="grid lg:grid-cols-2 gap-12 items-start">
-
-      <div class="relative w-full inline-block   ">
-          <img 
-            src="/public/imágenes/inicio/foto_mona.JPG" 
-            alt="" 
-            class="w-full rounded-md h-[600px] object-cover grayscale hover:grayscale-0 duration-700" 
-          />
-      <div class="absolute -top-10 -left-4 w-27 md:w-36 md:-top-15 md:-left-8 lg:w-40 lg:-top-16 lg:-left-8 ">
-        <img 
-          src="/public/imágenes/inicio/estrella_destello_portfolio_Mesa de trabajo 1.png" 
-          class="w-full h-full  transition-all " 
-        />
       
-      </div>
-        </div>
+<div class="relative w-full group h-[600px]">
+  
+  <div class="relative w-full h-full overflow-hidden rounded-md">
+      <img 
+        src="/public/imágenes/inicio/foto_mona.JPG" 
+        alt="" 
+        class="absolute inset-0 w-full h-[600px] object-cover" 
+      />
+      <img 
+        src="/public/imágenes/inicio/foto_mona_azul.JPG" 
+        alt="" 
+        class="absolute inset-0 w-full h-[600px] transition-opacity duration-700 object-cover group-hover:opacity-0" 
+      />
+  </div>
+
+  <div class="absolute -top-10 -left-4 w-27 md:w-36 md:-top-15 md:-left-8 lg:w-40 lg:-top-16 lg:-left-8 z-20 pointer-events-none">
+    <img 
+      src="/imágenes/inicio/estrella_destello_portfolio_Mesa de trabajo 1.png" 
+      class="w-full h-full transition-all" 
+    />
+  </div>
+</div>
             <!-- Formulario -->
       <div class="w-full py-4"> 
         <form class="space-y-6">
@@ -84,7 +92,7 @@ const dias= ref<DateValue>()
           <div class="space-y-2">
 
              <Select required>
-                <SelectTrigger class="border-gray-200 bg-white text-gray-900 ">
+                <SelectTrigger >
                   <SelectValue placeholder="I'm looking for..." />
                 </SelectTrigger>
                 <SelectContent class="bg-white">
@@ -155,7 +163,7 @@ const dias= ref<DateValue>()
 </section>
 
 
-
+</div>
 </template>
 
 <style scoped>

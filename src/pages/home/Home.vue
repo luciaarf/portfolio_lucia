@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Navegador from '@/components/Navegador.vue';
-
+import Scroll from '@/components/Scroll.vue';
 
 
 </script>
@@ -9,22 +9,22 @@ import Navegador from '@/components/Navegador.vue';
   <div class="flex flex-col min-h-screen bg-[#f7f7f7] overflow-x-hidden">
     
     <Navegador />
-    
-    <main class="relative flex-grow flex flex-col items-center justify-center px-6 md:px-20 py-10">
+    <Scroll/>
+    <main class="relative grow flex flex-col items-center justify-center px-6 md:px-20 py-10">
       
       <figure class="w-60 md:w-64 lg:w-80 shrink-0 flex justify-center mb-8 md:mb-0 md:absolute md:left-10 lg:left-20 md:top-10  transition-all duration-500">
         <img 
-          src="/public/imágenes/inicio/estrella_destello_portfolio_Mesa de trabajo 1.png"
+          src="/imágenes/inicio/estrella_destello_portfolio_Mesa de trabajo 1.png"
           alt="Destellos" 
-          class="w-full h-auto object-contain opacity-80 md:opacity-100"
+          class="w-full h-auto object-contain opacity-80 md:opacity-100 animados"
         />
       </figure>
 
       <figure class="hidden md:flex w-60 md:w-64 lg:w-80 shrink-0 justify-center mb-8 md:mb-0 md:absolute md:right-10 lg:right-20 md:bottom-10 transition-all duration-500">
   <img 
-    src="/public/imágenes/inicio/bucle_portfolio_Mesa de trabajo 1.png"
+    src="/imágenes/inicio/bucle_portfolio_Mesa de trabajo 1.png"
     alt="Destellos" 
-    class="w-full h-auto object-contain opacity-80 md:opacity-100"
+    class="w-full h-auto object-contain opacity-80 md:opacity-100 animados"
   />
 </figure>
 
@@ -44,6 +44,12 @@ import Navegador from '@/components/Navegador.vue';
 
 
 <style scoped>
+.animados {
+  animation: mover 3s ease-in-out infinite;
+}
 
-
+@keyframes mover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
 </style>

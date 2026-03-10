@@ -21,7 +21,7 @@ const forwardedProps = useForwardProps(delegatedProps)
     :data-size="size"
     v-bind="forwardedProps"
     :class="cn(
-      'flex h-9 w-fit items-center justify-between gap-2 rounded border-2 border-gray-300 bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-all outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#f9b56e] data-[placeholder]:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4 [&_svg:not([class*=\'text-\'])]:text-muted-foreground',
+      'flex h-9 w-fit items-center justify-between gap-2 rounded border-2 border-gray-300 bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-all outline-none hover:border-[#f9b56e] focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#f9b56e] data-[placeholder]:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4 [&_svg:not([class*=\'text-\'])]:text-muted-foreground',
     )"
   >
     <slot />
