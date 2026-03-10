@@ -3,9 +3,9 @@ import { Card, CardContent } from '@/components/ui/card'
 import { proyectos } from './data';
 import Navegador from '@/components/Navegador.vue';
 import Scroll from '@/components/Scroll.vue';
+import { onMounted } from 'vue';
 
-
-
+onMounted(() => window.scrollTo(0, 0));
 </script>
 
 <template>

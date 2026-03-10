@@ -4,7 +4,7 @@ import ProyectosGaleria from "@/pages/trabajo/ProyectosGaleria.vue";
 import ProyectoDetalle from "@/pages/trabajo/ProyectoDetalle.vue";
 import Contacto from "@/pages/contacto/Contacto.vue";
 import Sobremi from "@/pages/sobremi/Sobremi.vue";
-
+import Stickers from "@/pages/stickers/Stickers.vue";
 
 
 export const router = createRouter({
@@ -43,7 +43,12 @@ export const router = createRouter({
       component: Sobremi
     },
 
-    
+    {
+      path: '/stickers',
+      name: 'stickers',
+      component: Stickers
+    },
+
     {
       path: '/:patchMatch(.*)',
       redirect: '/'

@@ -46,8 +46,8 @@ export const proyectos: Proyecto[] = [
   {
     id: 3,
     nombreProyecto: "MOOD: A board game",
-    imagen: "mood1.jpg",
-    imagenesExtra: ["mood2.jpg", "mood3.jpg", "mood4.jpg", "mood5.jpg"],
+    imagen: "mood3.jpg",
+    imagenesExtra: ["mood1.jpg", "mood2.jpg", "mood4.jpg", "mood5.jpg"],
     cliente: "Client: University Project",
     team: "Team: Natalia Alarcón, Álex Pérez, Josefina Vallini",
     etiquetas: "Tags: Packaging, Illustration, Visual Identity, Photography",

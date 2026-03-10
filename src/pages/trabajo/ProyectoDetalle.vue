@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { proyectos, type Proyecto } from './data';
 import { ArrowLeft } from 'lucide-vue-next';
@@ -8,6 +8,9 @@ import Scroll from '@/components/Scroll.vue';
 
 const route = useRoute()
 const router = useRouter()
+
+onMounted(() => window.scrollTo(0, 0));
+
 const proyecto = ref<Proyecto | undefined>(
     proyectos.find(char => char.id === Number(route.params.id))
 )

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { Menu} from 'lucide-vue-next';
-import { Instagram, Linkedin, Mail, ArrowUp} from 'lucide-vue-next';
+import { Instagram, Linkedin, Mail,} from 'lucide-vue-next';
 
 import {
   NavigationMenu,
@@ -59,9 +59,9 @@ onUnmounted (() =>{
       <h1 class="text-2xl px-4">Lucecicas</h1>
     </RouterLink>
     
-    <Toggle class="sm:hidden" @click="videreMenu = !videreMenu">
+   <Toggle class="sm:hidden" @click="videreMenu = !videreMenu">
       <Menu />
-    </Toggle>
+   </Toggle>
 
     <nav v-if="videreMenu" class="w-full sm:w-auto flex flex-col sm:flex-row items-center mt-4 sm:mt-0">
       <NavigationMenu>
@@ -99,6 +99,13 @@ onUnmounted (() =>{
         <Mail class="w-6 h-6 hover:text-[#f9b56e] transition-colors" />
       </a>
     </div>
+
+    <RouterLink 
+      :to="{ name: 'stickers' }" 
+      class="text-xs  hover:text-[#f9b56e] uppercase"
+    >
+      Stickers!
+    </RouterLink>
 
   </div>
 </footer>

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import Navegador from '@/components/Navegador.vue';
 import Scroll from '@/components/Scroll.vue';
+import { onMounted } from 'vue';
 
+onMounted(() => window.scrollTo(0, 0));
 
 </script>
 

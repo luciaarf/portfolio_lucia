@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import Navegador from '@/components/Navegador.vue';
 import Scroll from '@/components/Scroll.vue';
+import { onMounted } from 'vue';
+
+onMounted(() => window.scrollTo(0, 0));
 
 const items = [
   { id: 'Interests', title: 'Interests', content: 'Graphic design, Editorial design, Music, Traditional Media, Crafts, Packaging, Conceptual illustration.' },
@@ -8,7 +11,7 @@ const items = [
 
    },
   { id: 'Education', title: 'Education', content: 'Design and Creative Technologies', sub: '2024 - Present', extra: 'Polytechnic University of Valencia' },
-  { id: 'Languages', title: 'Languages', content: 'Spanish (Native) | English (Advanced C1)' }
+  { id: 'Languages', title: 'Languages', content: 'Spanish (Native)\nEnglish (Advanced C1)' }
 ];
 </script>
 
@@ -32,11 +35,11 @@ const items = [
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8 pb-8">
         <div v-for="item in items" :key="item.id" class="flex flex-col">
-          <h2 class="text-lg font-bold text-[#f9b56e] mb-2 uppercase tracking-wider">
+          <h2 class="text-lg font-bold text-[#f9b56e] mb-2 uppercase tracking-wide">
             {{ item.title }}
           </h2>
           
-          <p class="text-sm md:text-base text-[#484f7a] leading-snug">
+          <p class="text-sm md:text-base text-[#484f7a] leading-tight whitespace-pre-line">
             {{ item.content }}
           </p>
 

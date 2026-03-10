@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Navegador from '@/components/Navegador.vue';
 import Scroll from '@/components/Scroll.vue';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
 import { Button } from '@/components/ui/button'
 import Label from '@/components/ui/label/Label.vue';
@@ -27,6 +27,8 @@ import { Calendar } from '@/components/ui/calendar'
 import type { DateValue } from 'reka-ui';
 
 
+onMounted(() => window.scrollTo(0, 0));
+
 const dias= ref<DateValue>()
 
 </script>
@@ -47,12 +49,12 @@ const dias= ref<DateValue>()
   
   <div class="relative w-full h-full overflow-hidden rounded-md">
       <img 
-        src="/public/imágenes/inicio/foto_mona.JPG" 
+        src="/imágenes/inicio/foto_mona.JPG" 
         alt="" 
         class="absolute inset-0 w-full h-[600px] object-cover" 
       />
       <img 
-        src="/public/imágenes/inicio/foto_mona_azul.JPG" 
+        src="/imágenes/inicio/foto_mona_azul.jpg" 
         alt="" 
         class="absolute inset-0 w-full h-[600px] transition-opacity duration-700 object-cover group-hover:opacity-0" 
       />
