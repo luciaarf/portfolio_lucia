@@ -26,7 +26,7 @@ export const proyectos: Proyecto[] = [
     id: 1,
     nombreProyecto: "Little Women Book Design",
     imagen: "MOCKUP_PORTADAFULL.jpg",
-    imagenesExtra: ["mockup_mujercitas1.jpg", "mockup_guardas.jpg", "MOCKUP_DOBLEPAGINA.jpg", "MOCKUP_PAGINATEXTO.jpg", "doblepagina_mujercitas_lista.png", "ilustracióntexto_mujercitas_listo2.png"],
+    imagenesExtra: ["mockup_mujercitas1.jpg", "mockup_guardas.jpg", "MOCKUP_DOBLEPAGINA.jpg", "MOCKUP_PAGINATEXTO.jpg"],
     cliente: "Client:University Project",
     etiquetas: "Tags: Illustration, Editorial Design",
     año: "Year: 2025",

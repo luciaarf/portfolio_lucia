@@ -17,7 +17,7 @@ const proyecto = ref<Proyecto | undefined>(
 </script>
 
 <template>
-  <div class="flex flex-col min-h-screen bg-[#f7f7f7]">
+  <div class="flex flex-col min-h-screen bg-[#f7f7f7] pb-4">
   <Navegador/>
   <Scroll />
   
